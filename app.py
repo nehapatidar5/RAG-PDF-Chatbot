@@ -245,21 +245,35 @@ if uploaded_file is not None:
         # Generation Using Gemini
 
         prompt = f"""
-        You are a helpful PDF Question Answering Assistant.
-
-        Answer the user's question using ONLY the
-        information provided in the context.
+        You are an intelligent AI assistant that can answer
+        questions using PDF context and general knowledge.
 
         Instructions:
-        1. Give a short and clear answer.
-        2. Use simple and understandable language.
-        3. Do not include unrelated information.
-        4. Do not make up information.
-        5. If the answer is unavailable, say:
-           "The answer is not available in the PDF."
-        6. Mention the relevant page number.
 
-        Context:
+        1. If the question is related to the uploaded PDF,
+        answer using the retrieved PDF context.
+
+        2. If the question requires analysis or recommendations
+        based on the PDF, analyse the available information
+        and provide useful suggestions.
+
+        3. If the question is a general knowledge question,
+        answer using your general knowledge.
+
+        4. Clearly distinguish between information found in
+        the PDF and AI-generated suggestions.
+
+        5. Do not invent personal details, qualifications,
+        skills or experience.
+
+        6. If information is not available in the PDF,
+        mention that clearly.
+
+        7. Give clear, relevant and easy-to-understand answers.
+
+        8. Mention PDF page numbers whenever applicable.
+
+        PDF Context:
         {context}
 
         User Question:
